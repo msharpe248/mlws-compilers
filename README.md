@@ -129,7 +129,7 @@ Lua counts to find an error's position. See the VM's
 ## Performance
 
 The Lua and Erlang benchmarks (`make -C lua bench`, `make -C erlang bench`),
-in seconds, the best of three runs, on an Apple M5 Pro with MLWSVM 0.15.0.
+in seconds, the best of three runs, on an Apple M5 Pro with MLWSVM 0.30.1.
 MLWSVM is run interpreting, and with its JIT (`mlwsvm run
 --jit on`, or `MLWSVM_JIT=on` in the environment, which works
 with the driver scripts and `make test` too). The references are the
@@ -138,23 +138,23 @@ machine code (its times include starting it, about 0.07 s):
 
 | Lua | MLWSVM | MLWSVM JIT | lua 5.5 |
 |---|---|---|---|
-| fib (32) | 0.05 | 0.02 | 0.05 |
-| loop (30,000,000 iterations) | 0.18 | 0.04 | 0.21 |
-| methods (2M method calls and objects) | 0.52 | 0.20 | 0.34 |
-| strings (format, gmatch, gsub) | 0.18 | 0.09 | 0.13 |
-| iterate (pairs, ipairs) | 0.06 | 0.03 | 0.05 |
-| binarytrees (15) | 0.32 | 0.15 | 0.37 |
-| nbody (500,000) | 0.83 | 0.34 | 0.39 |
-| spectralnorm (500) | 0.22 | 0.08 | 0.18 |
-| fannkuch (10) | 1.73 | 0.57 | 0.79 |
+| fib (32) | 0.06 | 0.03 | 0.05 |
+| loop (30,000,000 iterations) | 0.19 | 0.04 | 0.22 |
+| methods (2M method calls and objects) | 0.52 | 0.21 | 0.35 |
+| strings (format, gmatch, gsub) | 0.19 | 0.10 | 0.14 |
+| iterate (pairs, ipairs) | 0.07 | 0.03 | 0.06 |
+| binarytrees (15) | 0.32 | 0.16 | 0.39 |
+| nbody (500,000) | 0.85 | 0.30 | 0.43 |
+| spectralnorm (500) | 0.21 | 0.07 | 0.19 |
+| fannkuch (10) | 1.75 | 0.54 | 0.84 |
 
 | Erlang | MLWSVM | MLWSVM JIT | erl (JIT) |
 |---|---|---|---|
-| fib (30) | 0.03 | 0.01 | 0.08 |
-| ring (1,000 processes, 1,000,000 messages) | 0.22 | 0.20 | 0.26 |
-| binarytrees (16) | 0.54 | 0.18 | 0.12 |
-| nbody (100,000 steps) | 0.46 | 0.17 | 0.16 |
-| sorting (200,000 integers, maps) | 0.35 | 0.20 | 0.11 |
+| fib (30) | 0.04 | 0.02 | 0.09 |
+| ring (1,000 processes, 1,000,000 messages) | 0.13 | 0.12 | 0.26 |
+| binarytrees (16) | 0.52 | 0.18 | 0.13 |
+| nbody (100,000 steps) | 0.47 | 0.17 | 0.15 |
+| sorting (200,000 integers, maps) | 0.36 | 0.21 | 0.12 |
 
 The Lox benchmarks, with and without the JIT, are in
 [lox/README.md](lox/README.md#performance); there is no reference Lox

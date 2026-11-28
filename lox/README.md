@@ -185,21 +185,21 @@ or something that is not callable) goes to the generated helper
 
 ### Performance
 
-The book's benchmarks (`make bench`), on an Apple M5 Pro with MLWSVM 0.15.0, in
+The book's benchmarks (`make bench`), on an Apple M5 Pro with MLWSVM 0.30.1, in
 seconds (each prints its own time), interpreting and with the VM's JIT
 (`MLWSVM_JIT=on`):
 
 | Benchmark | MLWSVM | MLWSVM JIT |
 |---|---|---|
-| fib | 0.30 | 0.12 |
-| binary_trees | 0.69 | 0.28 |
-| trees | 1.63 | 0.57 |
-| properties | 0.37 | 0.11 |
-| invocation | 0.25 | 0.07 |
-| instantiation | 0.29 | 0.17 |
+| fib | 0.28 | 0.12 |
+| binary_trees | 0.69 | 0.27 |
+| trees | 1.65 | 0.55 |
+| properties | 0.34 | 0.11 |
+| invocation | 0.25 | 0.06 |
+| instantiation | 0.29 | 0.19 |
 | method_call | 0.15 | 0.06 |
 | zoo | 0.27 | 0.08 |
-| zoo_batch | 6,344 batches in 10 s | 20,281 batches in 10 s |
+| zoo_batch | 6,289 batches in 10 s | 21,639 batches in 10 s |
 
 With the JIT, `mlwsvm run --jit-report -` lists the instructions its machine
 code could not run itself; the generated code avoids the VM's general forms

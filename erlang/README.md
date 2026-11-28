@@ -284,16 +284,16 @@ exit reason written as a term, which the VM hands to the monitors in its
 `bench/run.sh` (`make bench`) times five programs on MLWSVM and on
 Erlang/OTP 29 (whose BEAM compiles to machine code, and whose time includes
 starting it, about 0.07 s), on an Apple M5 Pro, in seconds, the best of
-three runs, on MLWSVM 0.22.0. MLWSVM is run interpreting, and with its JIT
+three runs, on MLWSVM 0.30.1. MLWSVM is run interpreting, and with its JIT
 (`MLWSVM_JIT=on`):
 
 | Benchmark | MLWSVM | MLWSVM JIT | erl |
 |---|---|---|---|
-| fib (fib(30)) | 0.04 | 0.01 | 0.08 |
-| ring (1,000 processes, 1,000,000 messages) | 0.13 | 0.11 | 0.25 |
-| binarytrees (depth 16) | 0.56 | 0.19 | 0.12 |
-| nbody (100,000 steps, floats in tuples) | 0.48 | 0.18 | 0.14 |
-| sorting (200,000 integers, maps) | 0.37 | 0.21 | 0.11 |
+| fib (fib(30)) | 0.04 | 0.02 | 0.09 |
+| ring (1,000 processes, 1,000,000 messages) | 0.13 | 0.12 | 0.26 |
+| binarytrees (depth 16) | 0.52 | 0.18 | 0.13 |
+| nbody (100,000 steps, floats in tuples) | 0.47 | 0.17 | 0.15 |
+| sorting (200,000 integers, maps) | 0.36 | 0.21 | 0.12 |
 
 MLWSVM's fast forms for `bitcast`, `typeof` and comparisons of list
 elements came from these programs' profiles. Calls and integer arithmetic are as fast as BEAM's; tuples and
