@@ -32,8 +32,10 @@ main() ->
     %% monitors
     {P2, Ref} = spawn_monitor(fun() -> exit(boom) end),
     receive {'DOWN', Ref, process, P2, Reason} -> io:format("down: ~p~n", [Reason]) end,
-    P3 = spawn(fun() -> ok end),
+    %% P3 waits to be monitored: had it ended first, the reason would be noproc
+    P3 = spawn(fun() -> receive go -> ok end end),
     Ref3 = monitor(process, P3),
+    P3 ! go,
     receive {'DOWN', Ref3, process, _, R3} -> io:format("down: ~p~n", [R3]) end,
     {P4, Ref4} = spawn_monitor(fun() -> error({bad, thing}) end),
     receive {'DOWN', Ref4, process, P4, {R4, _}} -> io:format("down: ~p~n", [R4]) end,
